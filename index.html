@@ -3,37 +3,109 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wordle — învață cuvinte</title>
+    <title>Wordle</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <h1>Wordle</h1>
+    <section class="tabla" aria-label="Tabla de joc">
+    <!-- Rândul 1 -->
+    <div class="rand">
+        <div class="casuta"></div>
+        <div class="casuta"></div>
+        <div class="casuta"></div>
+        <div class="casuta"></div>
+        <div class="casuta"></div>
+    </div>
 
-    <p>Ghicește cuvântul de cinci litere în cel mult șase încercări.</p>
-    <p>La finalul jocului, vei descoperi cuvântul și semnificația lui.</p>
+    <!-- Rândul 2 -->
+    <div class="rand">
+        <div class="casuta"></div>
+        <div class="casuta"></div>
+        <div class="casuta"></div>
+        <div class="casuta"></div>
+        <div class="casuta"></div>
+    </div>
 
-    <h2>Cum se joacă</h2>
-    <ul>
-        <li>Verde: litera se află pe poziția corectă.</li>
-        <li>Galben: litera există în cuvânt, dar pe altă poziție.</li>
-        <li>Gri: nu mai există o apariție disponibilă a literei în cuvânt.</li>
-    </ul>
+    <!-- Rândul 3 -->
+    <div class="rand">
+        <div class="casuta"></div>
+        <div class="casuta"></div>
+        <div class="casuta"></div>
+        <div class="casuta"></div>
+        <div class="casuta"></div>
+    </div>
 
-    <h2>Introdu un cuvânt</h2>
+    <!-- Rândul 4 -->
+    <div class="rand">
+        <div class="casuta"></div>
+        <div class="casuta"></div>
+        <div class="casuta"></div>
+        <div class="casuta"></div>
+        <div class="casuta"></div>
+    </div>
 
-    <form action="/incercare" method="post">
-        <label for="cuvant">Cuvânt de cinci litere:</label>
+    <!-- Rândul 5 -->
+    <div class="rand">
+        <div class="casuta"></div>
+        <div class="casuta"></div>
+        <div class="casuta"></div>
+        <div class="casuta"></div>
+        <div class="casuta"></div>
+    </div>
 
-        <input
-            type="text"
-            id="cuvant"
-            name="cuvant"
-            minlength="5"
-            maxlength="5"
-            required
-        >
+    <!-- Rândul 6 -->
+    <div class="rand">
+        <div class="casuta"></div>
+        <div class="casuta"></div>
+        <div class="casuta"></div>
+        <div class="casuta"></div>
+        <div class="casuta"></div>
+    </div>
+</section>
 
-        <button type="submit">Verifică</button>
-    </form>
+<section class="tastatura" aria-label="Tastatură virtuală">
+    <div class="rand-taste">
+        <button type="button" class="tasta">Q</button>
+        <button type="button" class="tasta">W</button>
+        <button type="button" class="tasta">E</button>
+        <button type="button" class="tasta">R</button>
+        <button type="button" class="tasta">T</button>
+        <button type="button" class="tasta">Y</button>
+        <button type="button" class="tasta">U</button>
+        <button type="button" class="tasta">I</button>
+        <button type="button" class="tasta">O</button>
+        <button type="button" class="tasta">P</button>
+    </div>
+
+    <div class="rand-taste rand-mijloc">
+        <button type="button" class="tasta">A</button>
+        <button type="button" class="tasta">S</button>
+        <button type="button" class="tasta">D</button>
+        <button type="button" class="tasta">F</button>
+        <button type="button" class="tasta">G</button>
+        <button type="button" class="tasta">H</button>
+        <button type="button" class="tasta">J</button>
+        <button type="button" class="tasta">K</button>
+        <button type="button" class="tasta">L</button>
+    </div>
+
+    <div class="rand-taste">
+        <button type="button" class="tasta tasta-lata">ENTER</button>
+        <button type="button" class="tasta">Z</button>
+        <button type="button" class="tasta">X</button>
+        <button type="button" class="tasta">C</button>
+        <button type="button" class="tasta">V</button>
+        <button type="button" class="tasta">B</button>
+        <button type="button" class="tasta">N</button>
+        <button type="button" class="tasta">M</button>
+        <button type="button" class="tasta tasta-lata"
+                aria-label="Șterge ultima literă">⌫</button>
+    </div>
+    </section>
+
+<script src="joc.js"></script>
+</body>
+</html>
 </body>
 </html>
