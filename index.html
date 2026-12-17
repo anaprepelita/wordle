@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wordle — învață cuvinte</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Wordle</h1>
+
+    <p>Ghicește cuvântul de cinci litere în cel mult șase încercări.</p>
+    <p>La finalul jocului, vei descoperi cuvântul și semnificația lui.</p>
+
+    <h2>Cum se joacă</h2>
+    <ul>
+        <li>Verde: litera se află pe poziția corectă.</li>
+        <li>Galben: litera există în cuvânt, dar pe altă poziție.</li>
+        <li>Gri: nu mai există o apariție disponibilă a literei în cuvânt.</li>
+    </ul>
+
+    <h2>Introdu un cuvânt</h2>
+
+    <form action="/incercare" method="post">
+        <label for="cuvant">Cuvânt de cinci litere:</label>
+
+        <input
+            type="text"
+            id="cuvant"
+            name="cuvant"
+            minlength="5"
+            maxlength="5"
+            required
+        >
+
+        <button type="submit">Verifică</button>
+    </form>
+</body>
+</html>

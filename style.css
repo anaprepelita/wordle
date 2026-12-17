@@ -1,0 +1,32 @@
+body {
+    max-width: 640px;
+    margin: 40px auto;
+    padding: 0 20px;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f3f4f6;
+    color: #1f2937;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+input,
+button {
+    font: inherit;
+    padding: 10px 12px;
+    border: 1px solid #6b7280;
+    border-radius: 6px;
+}
+
+button {
+    background-color: #166534;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #14532d;
+}
