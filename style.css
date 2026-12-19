@@ -93,3 +93,29 @@ h1 {
     flex: 1.5;
     font-size: 12px;
 }
+#mesaj {
+    min-height: 1.6em;
+    text-align: center;
+}
+
+/* C++ trimite V, G sau _, iar JavaScript aplică aceste clase. */
+.casuta.verde,
+.casuta.galben,
+.casuta.gri {
+    color: #ffffff;
+}
+.casuta.verde {
+    background-color: #6aaa64;
+    border-color: #6aaa64;
+}
+.casuta.galben {
+    background-color: #c9b458;
+    border-color: #c9b458;
+}
+.casuta.gri {
+    background-color: #787c7e;
+    border-color: #787c7e;
+}
+.tasta:disabled {
+    cursor: default;
+}

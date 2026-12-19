@@ -1,8 +1,7 @@
 # Primul motor Wordle în C++
 
-Acest pas construiește un program separat care compară două cuvinte.
-Site-ul continuă să trimită formularul către Python. Vom lega programul
-C++ de server într-un pas ulterior.
+Motorul este un program separat care compară două cuvinte. Acum este
+apelat de serverul Python pentru fiecare încercare validă din website.
 
 ## Compilare și rulare
 
@@ -31,13 +30,13 @@ GVVG_
 - `G` înseamnă galben.
 - `_` înseamnă gri.
 
-Secretul este un argument doar pentru exercițiul din terminal. În jocul
-complet, serverul va gestiona secretul.
+În website, secretul este ales de Python din dicționar la pornirea
+serverului. Browserul trimite doar încercarea; secretul nu este inclus
+în JavaScript sau în răspunsurile de evaluare.
 
-Primul exercițiu acceptă exact cinci litere mari A–Z. `std::string`
-păstrează octeți; diacriticele în UTF-8 pot ocupa mai mulți octeți. Vom
-trata explicit diacriticele înainte de a lega motorul de formularul care
-le acceptă deja. Verificarea într-un dicționar va fi adăugată ulterior.
+Motorul acceptă exact cinci litere mari A–Z. Python verifică formatul și
+apartenența la dicționarul englezesc înainte să apeleze motorul. Exemplele
+românești de mai jos testează numai algoritmul de comparare a literelor.
 
 ## Clase, obiecte și moștenire
 
@@ -128,3 +127,35 @@ pentru `CARTE AAAAA`. Apoi verifică folosind programul compilat.
 
 Înainte să modifici algoritmul, găsește în cod clasa de bază, clasa
 derivată și linia care face apelul prin referința la clasa de bază.
+
+## Legătura cu website-ul, pas cu pas
+
+1. `joc.js` trimite cuvântul la `/incercare` când apeși ENTER.
+2. `server.py` verifică cele cinci litere și dicționarul englezesc.
+3. `motor_cpp.py` pornește executabilul cu două argumente: secretul și încercarea.
+4. C++ compară literele și scrie cinci coduri pe ieșirea standard.
+5. Python pune rezultatul în JSON; JavaScript aplică clasele CSS.
+
+Apelul care leagă limbajele este:
+
+`subprocess.run([str(MOTOR), secret, incercare], ...)`
+
+Lista conține programul și argumentele lui; nu construim o comandă de shell.
+`check=True` detectează erorile de execuție, iar `timeout=5` limitează așteptarea.
+
+Pentru secretul `APPLE` și încercarea `ALLEY`, rezultatul este `VG_G_`:
+A este verde, primul L galben, al doilea L gri, E galben și Y gri.
+
+În JavaScript, `randCurent` începe de la 0. `coloreazaRandul` aplică
+clasele `verde`, `galben` sau `gri`. După o încercare validă fără victorie,
+indicele crește cu 1 și cuvântul în curs devine gol. Un răspuns de eroare
+păstrează cuvântul și rândul, ca să poți corecta încercarea.
+
+La victorie sau după șase încercări valide, tastatura se blochează.
+În etapa actuală, tabla și numărul încercărilor sunt păstrate în browser:
+reîncărcarea paginii începe o tablă nouă. Secretul se schimbă la repornirea
+serverului. Salvarea unei runde și definiția cuvântului sunt pași ulteriori.
+
+Pentru motor și legătura HTTP:
+
+`py -B -m unittest discover -s tests -v`
